@@ -1,6 +1,6 @@
 import Testing
 
-@testable import Loader_Vocabulary
+@testable import Loader
 
 enum `Loader.Section.Name Tests` {}
 

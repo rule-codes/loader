@@ -3,7 +3,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "loader-vocabulary",
+    name: "loader",
     platforms: [
         .macOS(.v27),
         .iOS(.v27),
@@ -13,8 +13,8 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "Loader Vocabulary",
-            targets: ["Loader Vocabulary"]
+            name: "Loader",
+            targets: ["Loader"]
         )
     ],
     dependencies: [
@@ -35,7 +35,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "Loader Vocabulary",
+            name: "Loader",
             dependencies: [
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
                 .product(name: "String", package: "string"),
@@ -43,12 +43,12 @@ let package = Package(
                 .product(name: "ASCII", package: "ascii"),
 
             ],
-            path: "Sources/Loader Vocabulary"
+            path: "Sources/Loader"
         ),
         .testTarget(
-            name: "Loader Vocabulary Tests",
+            name: "Loader Tests",
             dependencies: [
-                .target(name: "Loader Vocabulary")
+                .target(name: "Loader")
             ]
         ),
     ],
