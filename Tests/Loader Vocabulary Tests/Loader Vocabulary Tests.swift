@@ -21,7 +21,8 @@ extension `Loader.Section.Name Tests` {
 
         @Test func `equal content across storage representations compares equal and hashes equal`() {
 
-            let inline = Loader.Section.Name(elf: StaticString(unicodeScalarLiteral: "t"))
+            let scalar: StaticString = "t"
+            let inline = Loader.Section.Name(elf: scalar)
             let pointer = Loader.Section.Name(elf: "t")
 
             #expect(inline == pointer)

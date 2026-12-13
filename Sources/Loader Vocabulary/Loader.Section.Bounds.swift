@@ -61,12 +61,4 @@ extension Loader.Section.Bounds {
         let span = unsafe Span(_unsafeStart: pointer, count: buffer.count)
         return try body(span)
     }
-
-    @available(*, deprecated, message: "rewrite: withSpan(of: UInt8.self, $0)")
-    @inlinable
-    public borrowing func withBytes<R, E: Swift::Error>(
-        _ body: (Swift::Span<UInt8>) throws(E) -> R
-    ) throws(E) -> R {
-        try withSpan(of: UInt8.self, body)
-    }
 }
