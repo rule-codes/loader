@@ -1,6 +1,6 @@
 # loader
 
-Use this package when you implement or consume a platform's dynamic loader binding and need the shared, platform-neutral values it speaks in: which binary section to read (`Loader.Section.Name`), the bytes found there (`Loader.Section.Bounds`), an opened library (`Loader.Library.Handle`), where a symbol lookup searches (`Loader.Symbol.Scope`), and why an operation failed (`Loader.Error`). It performs no loading itself.
+Use this package when you implement or consume a platform's dynamic loader binding and need the shared, platform-neutral values it speaks in: which binary section to read (`Loader.Section.Name`), the bytes found there (`Loader.Section.Bounds`), an opened library (`Loader.Library.Handle`), an object file the loader mapped, executable or library (`Loader.Image`), where a symbol lookup searches (`Loader.Symbol.Scope`), and why an operation failed (`Loader.Error`). It performs no loading itself.
 
 ## Laws
 
