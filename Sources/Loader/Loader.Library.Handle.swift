@@ -23,3 +23,10 @@ extension Loader.Library.Handle {
         unsafe lhs.rawValue == rhs.rawValue
     }
 }
+
+extension Loader.Library.Handle {
+
+    @unsafe
+    @inlinable
+    public var address: UnsafeMutableRawPointer { unsafe rawValue }
+}
