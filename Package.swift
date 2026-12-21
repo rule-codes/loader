@@ -48,7 +48,8 @@ let package = Package(
         .testTarget(
             name: "Loader Tests",
             dependencies: [
-                .target(name: "Loader")
+                .target(name: "Loader"),
+                .product(name: "String", package: "string"),
             ]
         ),
     ],

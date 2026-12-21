@@ -1,3 +1,4 @@
+import String
 import Testing
 
 @testable import Loader
@@ -46,6 +47,36 @@ extension `Loader.Section.Name Tests` {
 
             #expect(machOOnly != elfOnly)
             #expect(Loader.Section.Name.swift.tests != .swift.fallbackTests)
+        }
+    }
+}
+
+enum `Loader.Message Tests` {
+
+    static func same(_ a: borrowing String, _ b: borrowing String) -> Bool {
+        guard a.count == b.count else { return false }
+        for i in 0..<a.count {
+            let left = unsafe a.unsafeBaseAddress[i]
+            let right = unsafe b.unsafeBaseAddress[i]
+            if left != right { return false }
+        }
+        return true
+    }
+}
+
+extension `Loader.Message Tests` {
+    @Suite struct Unit {
+
+        @Test func `a literal message reads back its text`() {
+            let message = Loader.Message(ascii: "unknown error")
+            let same = `Loader.Message Tests`.same(message.text, String(ascii: "unknown error"))
+            #expect(same)
+        }
+
+        @Test func `an owned message reads back its text`() {
+            let message = Loader.Message(String(ascii: "dlopen failed"))
+            let same = `Loader.Message Tests`.same(message.text, String(ascii: "dlopen failed"))
+            #expect(same)
         }
     }
 }
