@@ -69,9 +69,6 @@
             Self.record("Loader.Section.Name.elf", expected: 0) {
                 Benchmark.consume(name.elf != nil)
             }
-            Self.record("Loader.Section.Name.pe", expected: 0) {
-                Benchmark.consume(name.pe != nil)
-            }
             Self.record("Loader.Section.Name.==(_:_:)", expected: 0) {
                 Benchmark.consume(name == .swift.types)
             }

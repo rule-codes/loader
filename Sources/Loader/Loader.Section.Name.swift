@@ -37,11 +37,6 @@ extension Loader.Section.Name {
     public var elf: StaticString? {
         _elf
     }
-
-    @inlinable
-    public var pe: StaticString? {
-        _pe
-    }
 }
 
 extension Loader.Section.Name {

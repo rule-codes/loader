@@ -19,8 +19,8 @@ extension Loader {
             literal.withUTF8Buffer { utf8 in
                 for i in utf8.indices {
                     let byte = unsafe utf8[i]
-                    precondition(byte < 0x80, "Loader.Message.init(ascii:): literal contains a non-ASCII byte at index \(i)")
-                    precondition(byte != 0, "Loader.Message.init(ascii:): literal contains a NUL code unit at index \(i)")
+                    precondition(byte < 0x80)
+                    precondition(byte != 0)
                 }
             }
             self.storage = .literal(literal)

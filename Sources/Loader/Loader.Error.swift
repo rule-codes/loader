@@ -2,7 +2,7 @@ import _Concurrency
 
 extension Loader {
 
-    public enum Error: Swift::Error, Sendable {
+    public enum Error: Swift::Error {
 
         case open(Message)
 
