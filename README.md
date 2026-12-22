@@ -1,10 +1,41 @@
 # loader
 
-Use this package when you implement or consume a platform's dynamic loader binding and need the shared, platform-neutral values it speaks in: which binary section to read (`Loader.Section.Name`), the bytes found there (`Loader.Section.Bounds`), an opened library (`Loader.Library.Handle`), an object file the loader mapped, executable or library (`Loader.Image`), where a symbol lookup searches (`Loader.Symbol.Scope`), and why an operation failed (`Loader.Error`). It performs no loading itself.
+Use this package when you implement or consume a platform's dynamic loader binding and need the shared, platform-neutral values it speaks in: which binary section to read (Loader.Section.Name), the bytes found there (Loader.Section.Bounds), an opened library (Loader.Library.Handle), where a symbol lookup searches...
 
-## Laws
+Class: atom.
 
-- `Loader.Section.Name` holds one identifier per object format (Mach-O segment and section, ELF, PE), each optional. Two names are equal exactly when, for every format, both lack the identifier or both have identifiers with the same UTF-8 bytes. Equality and hashing compare content, never the `StaticString` storage, so names built from distinct literals or from scalar and pointer representations of the same text are equal and hash equal. A name with no identifiers equals only another name with none.
-- `Loader.Section.Name.swift.fallbackTests` names a Mach-O section only and has no ELF or PE identifier.
-- `Loader.Library.Handle` equality is identity of the raw pointer. `Loader.Symbol.Scope` values are equal when they are the same case and, for `.handle`, carry equal handles.
-- `Loader.Section.Bounds` does not own its bytes. `withSpan(_:)` and `withSpan(of:_:)` expose every byte of the buffer, in order, and an empty buffer with no base address yields an empty span. The image address is carried alongside and is not part of either view.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/loader", branch: "main")`
+- `.product(name: "Loader", package: "loader")`
+
+## Products
+
+- `Loader` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Loader
+
+- `Loader` (enum)
+- `Loader.Error` (enum)
+- `Loader.Image` (enum)
+- `Loader.Library` (enum)
+- `Loader.Library.Handle` (struct)
+- `Loader.Message` (struct)
+- `Loader.Section` (enum)
+- `Loader.Section.Bounds` (struct)
+- `Loader.Section.Name` (struct)
+- `Loader.Section.Name.Swift` (struct)
+- `Loader.Symbol` (enum)
+- `Loader.Symbol.Scope` (enum)
