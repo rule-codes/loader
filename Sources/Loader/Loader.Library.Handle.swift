@@ -3,8 +3,7 @@ import _Concurrency
 extension Loader.Library {
 
     @unsafe
-    // SAFETY: an opaque loader handle; this type never reads or writes through the pointer, and dlopen and LoadLibrary handles may be used from any thread.
-    public struct Handle: @unchecked Sendable, Equatable {
+    public struct Handle: Equatable {
 
         @unsafe
         public let rawValue: UnsafeMutableRawPointer

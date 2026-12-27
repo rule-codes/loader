@@ -3,7 +3,7 @@ import _Concurrency
 extension Loader.Symbol {
 
     @unsafe
-    public enum Scope: Sendable, Equatable {
+    public enum Scope: Equatable {
 
         case handle(Loader.Library.Handle)
 

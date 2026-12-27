@@ -63,9 +63,13 @@ extension Loader.Section.Name {
         }
     }
 
+    private static func _withBytes<R>(of string: StaticString, _ body: (UnsafeBufferPointer<UInt8>) -> R) -> R {
+        string.withUTF8Buffer(body)
+    }
+
     @usableFromInline
     internal static func _hash(_ string: StaticString, into hasher: inout Hasher) {
-        string.withUTF8Buffer { bytes in
+        unsafe _withBytes(of: string) { bytes in
             unsafe hasher.combine(bytes: UnsafeRawBufferPointer(bytes))
         }
     }
@@ -77,8 +81,8 @@ extension Loader.Section.Name {
             return true
 
         case (let lhs?, let rhs?):
-            return lhs.withUTF8Buffer { lhsBytes in
-                rhs.withUTF8Buffer { rhsBytes in
+            return unsafe _withBytes(of: lhs) { lhsBytes in
+                unsafe _withBytes(of: rhs) { rhsBytes in
                     unsafe lhsBytes.elementsEqual(rhsBytes)
                 }
             }

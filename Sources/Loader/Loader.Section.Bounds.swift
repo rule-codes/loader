@@ -4,15 +4,13 @@ import _Concurrency
 extension Loader.Section {
 
     @safe
-    public struct Bounds: Sendable {
+    public struct Bounds {
 
-        // SAFETY: a `let` set once by the initializer and never mutated; it points into a loaded image that stays mapped while the image is loaded.
         @unsafe
-        nonisolated(unsafe) public let imageAddress: UnsafeRawPointer?
+        public let imageAddress: UnsafeRawPointer?
 
-        // SAFETY: a `let` set once by the initializer and never mutated; it points into a loaded image that stays mapped while the image is loaded.
         @unsafe
-        nonisolated(unsafe) public let buffer: UnsafeRawBufferPointer
+        public let buffer: UnsafeRawBufferPointer
 
         @unsafe
         @inlinable
