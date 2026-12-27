@@ -23,15 +23,19 @@
         }
 
         @Test
-        func `Loader.Message`() {
-            let source = String(ascii: "dlopen failed")
+        func `Loader.Message`() throws {
+            let source = try String(ascii: "dlopen failed")
             Self.record("Loader.Message.init(copying:)", expected: 1) {
                 // CEILING: run-time text is a ~Copyable String, and Loader.Error must be Copyable, so the text is held in an Ownership.Immutable box.
                 Benchmark.consume(unsafe Loader.Message(copying: source.view))
             }
             Self.record("Loader.Message.init(_:)", expected: 1) {
                 // CEILING: as init(copying:).
-                Benchmark.consume(Loader.Message(String(ascii: "dlopen failed")))
+                do throws(String.Error) {
+                    Benchmark.consume(Loader.Message(try String(ascii: "dlopen failed")))
+                } catch {
+                    Issue.record(error)
+                }
             }
             let message = Loader.Message(ascii: "unknown error")
             Self.record("Loader.Message.text", expected: 1) {

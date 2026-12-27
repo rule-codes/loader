@@ -9,8 +9,8 @@ extension `Loader.Message Copy Tests` {
     @Suite struct `What a message and a handle hand back` {
 
         @Test
-        func `a message copied from a view reads back the text it viewed`() {
-            let original = String(ascii: "symbol not found")
+        func `a message copied from a view reads back the text it viewed`() throws {
+            let original = try String(ascii: "symbol not found")
             let message = unsafe Loader.Message(copying: original.view)
             let same = `Loader.Message Tests`.same(message.text, original)
             #expect(same)

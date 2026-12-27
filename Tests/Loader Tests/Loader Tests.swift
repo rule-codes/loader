@@ -67,15 +67,25 @@ enum `Loader.Message Tests` {
 extension `Loader.Message Tests` {
     @Suite struct Unit {
 
-        @Test func `a literal message reads back its text`() {
+        @Test func `a literal message reads back its text`() throws {
             let message = Loader.Message(ascii: "unknown error")
-            let same = `Loader.Message Tests`.same(message.text, String(ascii: "unknown error"))
+            let same = `Loader.Message Tests`.same(message.text, try String(ascii: "unknown error"))
             #expect(same)
         }
 
-        @Test func `an owned message reads back its text`() {
-            let message = Loader.Message(String(ascii: "dlopen failed"))
-            let same = `Loader.Message Tests`.same(message.text, String(ascii: "dlopen failed"))
+        @Test(.timeLimit(.minutes(1)))
+        func `a literal message with a NUL or a byte outside ASCII stops the process`() async {
+            await #expect(processExitsWith: .failure) {
+                _ = Loader.Message(ascii: "a\0b")
+            }
+            await #expect(processExitsWith: .failure) {
+                _ = Loader.Message(ascii: "\u{80}")
+            }
+        }
+
+        @Test func `an owned message reads back its text`() throws {
+            let message = Loader.Message(try String(ascii: "dlopen failed"))
+            let same = `Loader.Message Tests`.same(message.text, try String(ascii: "dlopen failed"))
             #expect(same)
         }
     }

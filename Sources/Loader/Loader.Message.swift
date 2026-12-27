@@ -38,10 +38,14 @@ extension Loader.Message {
     public var text: String {
         switch storage {
         case .literal(let literal):
-            String(ascii: literal)
+            do throws(String.Error) {
+                return try String(ascii: literal)
+            } catch {
+                preconditionFailure("init(ascii:) refuses every literal that has no text: \(error)")
+            }
 
         case .owned(let box):
-            Self.copy(box.value)
+            return Self.copy(box.value)
         }
     }
 
