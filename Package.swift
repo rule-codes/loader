@@ -39,6 +39,7 @@ let package = Package(
             dependencies: [
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
                 .product(name: "String", package: "string"),
+                .product(name: "String Standard Library Integration", package: "string"),
                 .product(name: "Ownership", package: "ownership"),
                 .product(name: "ASCII", package: "ascii"),
 
@@ -50,6 +51,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Loader"),
                 .product(name: "String", package: "string"),
+                .product(name: "String Standard Library Integration", package: "string"),
             ]
         ),
     ],

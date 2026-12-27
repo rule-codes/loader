@@ -37,7 +37,7 @@
                     Issue.record(error)
                 }
             }
-            let message = Loader.Message(ascii: "unknown error")
+            let message = Loader.Message("unknown error")
             Self.record("Loader.Message.text", expected: 1) {
                 // CEILING: text returns a new String, which owns its buffer.
                 let text = message.text

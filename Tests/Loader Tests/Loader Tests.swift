@@ -1,4 +1,5 @@
 import String
+import String_Standard_Library_Integration
 import Testing
 
 @testable import Loader
@@ -68,19 +69,23 @@ extension `Loader.Message Tests` {
     @Suite struct Unit {
 
         @Test func `a literal message reads back its text`() throws {
-            let message = Loader.Message(ascii: "unknown error")
+            let message = Loader.Message("unknown error")
             let same = `Loader.Message Tests`.same(message.text, try String(ascii: "unknown error"))
             #expect(same)
         }
 
-        @Test(.timeLimit(.minutes(1)))
-        func `a literal message with a NUL or a byte outside ASCII stops the process`() async {
-            await #expect(processExitsWith: .failure) {
-                _ = Loader.Message(ascii: "a\0b")
-            }
-            await #expect(processExitsWith: .failure) {
-                _ = Loader.Message(ascii: "\u{80}")
-            }
+        @Test func `a literal message keeps a NUL inside its text`() {
+            let text = Loader.Message("a\0b").text
+            let units = unsafe text.withUnsafeBufferPointer { unsafe Array($0) }
+            #expect(units == [0x61, 0x00, 0x62])
+        }
+
+        @Test func `a literal message keeps text outside ASCII`() {
+            #expect(Swift::String(Loader.Message("\u{80} é 🧱").text) == "\u{80} é 🧱")
+        }
+
+        @Test func `an empty literal message has empty text`() {
+            #expect(Loader.Message("").text.count == 0)
         }
 
         @Test func `an owned message reads back its text`() throws {

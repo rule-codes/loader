@@ -1,6 +1,7 @@
 internal import ASCII
 internal import Ownership
 public import String
+import String_Standard_Library_Integration
 import _Concurrency
 
 extension Loader {
@@ -15,14 +16,7 @@ extension Loader {
         }
 
         @inlinable
-        public init(ascii literal: StaticString) {
-            literal.withUTF8Buffer { utf8 in
-                for i in utf8.indices {
-                    let byte = unsafe utf8[i]
-                    precondition(byte < 0x80)
-                    precondition(byte != 0)
-                }
-            }
+        public init(_ literal: StaticString) {
             self.storage = .literal(literal)
         }
 
@@ -41,7 +35,7 @@ extension Loader.Message {
             do throws(String.Error) {
                 return try String(ascii: literal)
             } catch {
-                preconditionFailure("init(ascii:) refuses every literal that has no text: \(error)")
+                return String(literal.description)
             }
 
         case .owned(let box):
