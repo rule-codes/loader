@@ -29,7 +29,7 @@
                 // CEILING: run-time text is a ~Copyable String, and Loader.Error must be Copyable, so the text is held in an Ownership.Immutable box.
                 Benchmark.consume(unsafe Loader.Message(copying: source.view))
             }
-            Self.record("Loader.Message.init(_:)", expected: 1) {
+            Self.record("Loader.Message.init(_: String)", expected: 1) {
                 // CEILING: as init(copying:).
                 do throws(String.Error) {
                     Benchmark.consume(Loader.Message(try String(ascii: "dlopen failed")))

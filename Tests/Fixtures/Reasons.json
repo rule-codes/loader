@@ -1,0 +1,9 @@
+[
+  {
+    "place": "Sources/Loader/Loader.Section.Name.swift _withBytes unseen",
+    "digest": "ae59878236f48443-8abaeb9bee4963d0",
+    "claim": "safe",
+    "reason": "withUTF8Buffer(_:) takes a literal of either form, a pointer or one scalar, and has no condition. string is any segment, section, elf or pe name, and the two callers, _hash(_:into:) and _same(_:_:), only read the bytes of the buffer inside the call.",
+    "writer": 9837
+  }
+]
