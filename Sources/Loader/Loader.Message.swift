@@ -1,5 +1,4 @@
 internal import ASCII
-internal import Ownership
 public import String
 import String_Standard_Library_Integration
 import _Concurrency
@@ -12,7 +11,7 @@ extension Loader {
         internal let storage: Storage
 
         public init(_ text: consuming String) {
-            self.storage = .owned(Ownership.Immutable(text))
+            self.storage = .owned(Self.units(of: text.view))
         }
 
         @inlinable
@@ -22,7 +21,7 @@ extension Loader {
 
         @unsafe
         public init(copying view: borrowing String.Borrowed) {
-            self.storage = .owned(Ownership.Immutable(String(copying: view)))
+            self.storage = .owned(Self.units(of: view))
         }
     }
 }
@@ -38,12 +37,23 @@ extension Loader.Message {
                 return String(literal.description)
             }
 
-        case .owned(let box):
-            return Self.copy(box.value)
+        case .owned(let units):
+            return units.span.withUnsafeBufferPointer { units in
+                guard let start = units.baseAddress else { return String("") }
+                // SAFETY: `units(of:)` puts the terminator after the text, so the unit after the last one of the text is the terminator.
+                return unsafe String(copying: String.Borrowed(start, count: Cardinal(UInt(units.dropLast().count))))
+            }
         }
     }
 
-    private static func copy(_ text: borrowing String) -> String {
-        String(copying: text.view)
+    private static func units(of view: borrowing String.Borrowed) -> [String.Char] {
+        let span = view.span
+        var units: [String.Char] = []
+        units.reserveCapacity(span.count + 1)
+        for index in span.indices {
+            units.append(span[index])
+        }
+        units.append(String.terminator)
+        return units
     }
 }

@@ -1,4 +1,5 @@
 import String
+import String_Standard_Library_Integration
 import Testing
 
 @testable import Loader
@@ -14,6 +15,16 @@ extension `Loader.Message Copy Tests` {
             let message = unsafe Loader.Message(copying: original.view)
             let same = `Loader.Message Tests`.same(message.text, original)
             #expect(same)
+        }
+
+        @Test
+        func `a message outlives the text it was copied from, empty or not ASCII`() {
+            func message(_ text: Swift::String) -> Loader.Message {
+                let original = String(text)
+                return unsafe Loader.Message(copying: original.view)
+            }
+            #expect(message("").text.count == 0)
+            #expect(Swift::String(message("é 🧱: undefined symbol").text) == "é 🧱: undefined symbol")
         }
 
         @Test

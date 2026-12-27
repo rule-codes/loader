@@ -24,10 +24,6 @@ let package = Package(
             branch: "main"
         ),
         .package(
-            url: "https://github.com/rule-codes/ownership",
-            branch: "main"
-        ),
-        .package(
             url: "https://github.com/rule-codes/ascii",
             branch: "main"
         ),
@@ -40,7 +36,6 @@ let package = Package(
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
                 .product(name: "String", package: "string"),
                 .product(name: "String Standard Library Integration", package: "string"),
-                .product(name: "Ownership", package: "ownership"),
                 .product(name: "ASCII", package: "ascii"),
 
             ],

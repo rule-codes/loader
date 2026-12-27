@@ -1,4 +1,3 @@
-public import Ownership
 public import String
 
 extension Loader.Message {
@@ -8,6 +7,6 @@ extension Loader.Message {
 
         case literal(StaticString)
 
-        case owned(Ownership.Immutable<String>)
+        case owned([String.Char])
     }
 }
